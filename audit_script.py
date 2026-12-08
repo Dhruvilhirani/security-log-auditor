@@ -5,7 +5,6 @@ import sys
 from pathlib import Path
 
 
-# 1. Create output/ folder and set up the log diary
 Path("output").mkdir(exist_ok=True)
 
 logging.basicConfig(
@@ -15,26 +14,21 @@ logging.basicConfig(
 )
 
 
-# 2. 3-Step Validation Pipeline (Week 3 Class 1)
 def validate_attempts(amount_text):
-    # Check 1: Blank value
     if amount_text == "":
         return False, "Missing attempts"
 
-    # Check 2: Whole number conversion (catches ValueError safely)
     try:
         number = int(amount_text)
     except ValueError:
         return False, "Invalid attempts"
 
-    # Check 3: Business rule (starts with < 0 so we can demonstrate fixing the 0 bug!)
     if number <= 0:
         return False, "Attempts must be positive"
 
     return True, number
 
 
-# 3. Classify Risk & Calculate Total (Week 2 Class 2)
 def classify(attempts, settings):
     if attempts < settings["medium_limit"]:
         return "LOW"
@@ -51,7 +45,6 @@ def calculate_total(numbers):
     return total
 
 
-# 4. Main Automation Workflow (Input -> Process -> Output)
 def run_audit(csv_file="security_logs.csv", settings_file="settings.json"):
     try:
         with open(settings_file) as file:
@@ -74,7 +67,6 @@ def run_audit(csv_file="security_logs.csv", settings_file="settings.json"):
                 raw_attempts = row["attempts"].strip()
                 status = row["status"].strip()
 
-                # Filter: only process ACTIVE alerts
                 if status != "ACTIVE":
                     logging.info(f"Skipped {ref}: status is {status}")
                     continue
@@ -100,14 +92,12 @@ def run_audit(csv_file="security_logs.csv", settings_file="settings.json"):
 
     total_attempts = calculate_total(valid_numbers)
 
-    # Save summary inside output/ (original CSV stays unchanged!)
     with open("output/summary.txt", "w") as file:
         file.write(f"Department: {settings['department']}\n")
         file.write(f"Valid Active Alerts: {len(valid_numbers)}\n")
         file.write(f"Total Failed Attempts: {total_attempts}\n")
         file.write(f"Flagged for Review: {len(flagged_rows)}\n")
 
-    # Save bad rows separately (Missing != 0)
     with open("output/flagged_records.csv", "w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=["reference", "username", "reason"])
         writer.writeheader()
