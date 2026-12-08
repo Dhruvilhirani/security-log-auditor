@@ -28,7 +28,7 @@ def validate_attempts(amount_text):
         return False, "Invalid attempts"
 
     # Check 3: Business rule (starts with < 0 so we can demonstrate fixing the 0 bug!)
-    if number < 0:
+    if number <= 0:
         return False, "Attempts must be positive"
 
     return True, number
