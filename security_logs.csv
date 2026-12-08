@@ -1,0 +1,9 @@
+reference,username,attempts,status
+L01,alice,2,ACTIVE
+L02,bob,6,ACTIVE
+L03,charlie,4,ACTIVE
+L04,david,,ACTIVE
+L05,eve,abc,ACTIVE
+L06,frank,-10,ACTIVE
+L07,grace,0,ACTIVE
+L08,heidi,8,RESOLVED
